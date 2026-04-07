@@ -1,0 +1,30 @@
+{
+  "manifest_version": 2,
+  "name": "Calendar Keyboard Shortcuts",
+  "version": "1.0",
+  "description": "Kalender per Zifferntaste ein-/ausblenden",
+  "applications": {
+    "gecko": {
+      "id": "calendar-keyboard-shortcuts@mkummerlaender",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["storage"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "experiment_apis": {
+    "calendarKeys": {
+      "schema": "experiments/calendarKeys/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "script": "experiments/calendarKeys/implementation.js",
+        "paths": [["calendarKeys"]]
+      }
+    }
+  }
+}

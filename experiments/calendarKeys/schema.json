@@ -1,0 +1,44 @@
+[
+  {
+    "namespace": "calendarKeys",
+    "functions": [
+      {
+        "name": "register",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "initialKeyMap",
+            "type": "object",
+            "optional": true,
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "updateKeyMap",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "keyMap",
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        ]
+      },
+      {
+        "name": "getCalendars",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      }
+    ]
+  }
+]

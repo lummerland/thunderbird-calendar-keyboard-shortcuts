@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calendar Keyboard Shortcuts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    p.hint {
+      color: #888;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    table {
+      width: 100%;
+      max-width: 560px;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #666;
+      padding: 0 8px 10px;
+    }
+
+    .key-cells {
+      display: flex;
+      gap: 6px;
+    }
+
+    .key-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+      user-select: none;
+      min-width: 22px;
+    }
+
+    .key-label input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #5c9cf5;
+      cursor: pointer;
+    }
+
+    tbody tr {
+      border-top: 1px solid #2a2a2a;
+    }
+
+    tbody tr:hover {
+      background: #252525;
+    }
+
+    td {
+      padding: 10px 8px;
+      vertical-align: middle;
+    }
+
+    .cal-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .cal-name {
+      display: flex;
+      align-items: center;
+    }
+
+    select {
+      background: #2d2d2d;
+      color: #d4d4d4;
+      border: 1px solid #3a3a3a;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 13px;
+      cursor: pointer;
+      width: 80px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    .saved-hint {
+      margin-top: 20px;
+      max-width: 560px;
+      font-size: 12px;
+      color: #4caf50;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .saved-hint.visible {
+      opacity: 1;
+    }
+
+    #error {
+      color: #e57373;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tastenkürzel für Kalender</h1>
+  <p class="hint">
+    Weise jedem Kalender eine oder mehrere Tasten (0–9) zu. Drückst du eine Taste
+    im Kalender, werden alle zugeordneten Kalender gemeinsam ein- oder ausgeblendet.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kalender</th>
+        <th>Tasten &nbsp;<span style="font-weight:400;color:#555">(Mehrfachauswahl möglich)</span></th>
+      </tr>
+    </thead>
+    <tbody id="calendar-list">
+      <tr><td colspan="2" style="color:#666; padding: 16px 8px;">Lade Kalender…</td></tr>
+    </tbody>
+  </table>
+
+  <div class="saved-hint" id="saved-hint">Gespeichert</div>
+  <div id="error"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
